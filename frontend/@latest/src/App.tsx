@@ -1,11 +1,32 @@
 
 import {useState} from 'react';
+import { useEffect } from 'react';
+
 import axios  from 'axios';
+
+
+
 import './App.css';
 function App() {
+
+  type TableOfContents = {
+    book:string,
+    chapters: string[]
+  };
+  let [toc, setToc] = useState([]);
+  let [chapters, setChapters] = useState([]);
+  const BASE_URL:string = 'http://localhost:3000';
+  useEffect(() => {
+    // chapters is an array of strings
+    const fetchTableOfContents = async (): Promise<void> => {
+      const response = await axios.get<TableOfContents>(`${BASE_URL}/api/toc`);
+      console.log(response.data);
+    }
+    fetchTableOfContents();
+  }, [])
+
   return (
     <Layout />
-
   )
 }
 
